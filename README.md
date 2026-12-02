@@ -43,8 +43,7 @@ investigation. Flowise Trace simplifies this workflow with a compact native Wind
   <img src="assets/screenshots/batch-export.png" width="400" alt="Agentflow batch mode">
 </p>
 <p align="center">
-  <img src="assets/screenshots/settings.png" width="370" alt="Settings dialog with a successful connection check">
-  <img src="assets/screenshots/about.png" width="370" alt="About dialog">
+  <img src="assets/screenshots/settings.png" width="400" alt="Settings dialog with a successful connection check">
 </p>
 
 The screenshots show the real application connected to a synthetic Flowise instance (`https://flowise.example.com/`)
