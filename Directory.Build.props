@@ -1,0 +1,26 @@
+<Project>
+  <!-- Shared settings for every Flowise Trace project. -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <!-- Compile as if the repository were located at /_/, so the output never depends on the clone location
+         (generated sources such as the Regex generator derive type names from file paths). -->
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=/_/</PathMap>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NeutralLanguage>en</NeutralLanguage>
+
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>Flowise Trace</Product>
+    <Authors>Anatolii Timofieiev</Authors>
+    <Company>Anatolii Timofieiev</Company>
+    <Copyright>Copyright (c) 2026 Anatolii Timofieiev</Copyright>
+  </PropertyGroup>
+</Project>

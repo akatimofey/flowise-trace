@@ -1,0 +1,93 @@
+<Window x:Class="FlowiseTrace.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:FlowiseTrace.App.ViewModels"
+        Title="Settings"
+        Width="440"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/FlowiseTrace.ico"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{StaticResource UiFont}"
+        FontSize="14"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <StackPanel Margin="24,18,24,20">
+        <TextBlock Style="{StaticResource FieldLabel}" Text="Flowise Base URL" />
+        <TextBox x:Name="BaseUrlBox" Style="{StaticResource InputBox}" Tag="https://flowise.example.com"
+                 Text="{Binding BaseUrlText, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Flowise Base URL" />
+
+        <TextBlock Style="{StaticResource FieldLabel}" Text="API Key / Access Token" Margin="0,16,0,6" />
+        <Grid>
+            <PasswordBox x:Name="CredentialPasswordBox" Style="{StaticResource PasswordInput}" Padding="10,0,40,0"
+                         PasswordChanged="OnPasswordChanged" AutomationProperties.Name="API Key / Access Token"
+                         Visibility="{Binding IsCredentialHidden, Converter={StaticResource BoolToVis}}" />
+            <TextBox x:Name="CredentialTextBox" Style="{StaticResource InputBox}" Padding="10,0,40,0"
+                     Text="{Binding CredentialText, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="API Key / Access Token"
+                     Visibility="{Binding IsCredentialVisible, Converter={StaticResource BoolToVis}}" />
+            <Button Style="{StaticResource FieldIconButton}" HorizontalAlignment="Right" Margin="0,0,4,0" Content="{Binding RevealGlyph}"
+                    Command="{Binding ToggleCredentialCommand}" Click="OnRevealClick" ToolTip="{Binding RevealTooltip}"
+                    AutomationProperties.Name="{Binding RevealTooltip}" />
+        </Grid>
+
+        <TextBlock Style="{StaticResource FieldLabel}" Text="Test Agentflow ID or URL" Margin="0,16,0,6" />
+        <Grid>
+            <TextBox x:Name="TestAgentflowBox" Style="{StaticResource InputBox}" Tag="Paste Agentflow ID or URL…" Padding="10,0,40,0"
+                     Text="{Binding TestAgentflowText, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Test Agentflow ID or URL" />
+            <Button Style="{StaticResource FieldIconButton}" HorizontalAlignment="Right" Margin="0,0,4,0" Content="&#xE77F;"
+                    Command="{Binding PasteTestAgentflowCommand}" ToolTip="Paste" AutomationProperties.Name="Paste Test Agentflow ID or URL" />
+        </Grid>
+
+        <!-- Connect result: reserved height so the dialog does not jump. -->
+        <Grid Margin="0,12,0,0" MinHeight="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="TextElement.Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ResultKind}" Value="{x:Static vm:StatusKind.Success}">
+                            <Setter Property="TextElement.Foreground" Value="{DynamicResource SuccessBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ResultKind}" Value="{x:Static vm:StatusKind.Error}">
+                            <Setter Property="TextElement.Foreground" Value="{DynamicResource ErrorBrush}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <TextBlock FontSize="13" Margin="0,1,8,0" VerticalAlignment="Top">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource Glyph}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ResultKind}" Value="{x:Static vm:StatusKind.Success}">
+                                <Setter Property="Text" Value="&#xE73E;" />
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ResultKind}" Value="{x:Static vm:StatusKind.Error}">
+                                <Setter Property="Text" Value="&#xE783;" />
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <TextBlock Grid.Column="1" Text="{Binding ResultText}" FontSize="13" TextWrapping="Wrap" />
+        </Grid>
+
+        <Grid Margin="0,16,0,0">
+            <Button Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Content="Connect" Command="{Binding ConnectCommand}"
+                    ToolTip="Check that this credential can read executions" AutomationProperties.Name="Connect" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource DialogPrimaryButton}" Content="Save" Command="{Binding SaveCommand}" IsDefault="True" Margin="0,0,8,0"
+                        AutomationProperties.Name="Save" />
+                <Button Style="{StaticResource SecondaryButton}" Content="Cancel" IsCancel="True" AutomationProperties.Name="Cancel" />
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</Window>

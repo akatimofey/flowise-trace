@@ -1,0 +1,134 @@
+[
+  {
+    "nodeId": "startAgentflow_0",
+    "nodeLabel": "Start",
+    "data": {
+      "id": "startAgentflow_0",
+      "name": "startAgentflow",
+      "input": {
+        "question": "Привет! Find order #42 — status?"
+      },
+      "output": {
+        "question": "Привет! Find order #42 — status?",
+        "persistState": {}
+      },
+      "state": {}
+    },
+    "previousNodeIds": [],
+    "status": "FINISHED"
+  },
+  {
+    "nodeId": "agentAgentflow_0",
+    "nodeLabel": "Support Agent",
+    "data": {
+      "id": "agentAgentflow_0",
+      "name": "agentAgentflow",
+      "input": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a test agent. 日本語 OK."
+          },
+          {
+            "role": "user",
+            "content": "Find order #42"
+          }
+        ]
+      },
+      "output": {
+        "content": "",
+        "calledTools": [
+          {
+            "tool": "order_lookup",
+            "toolInput": {
+              "orderId": 42
+            },
+            "toolOutput": "{\"status\":\"shipped\"}"
+          }
+        ],
+        "usageMetadata": {
+          "input_tokens": 120,
+          "output_tokens": 15,
+          "total_tokens": 135
+        },
+        "availableTools": [
+          {
+            "name": "order_lookup",
+            "schema": {
+              "type": "object",
+              "x-extra": {
+                "deep": [
+                  1,
+                  2.5,
+                  null,
+                  true
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "attempt": 1
+      },
+      "chatHistory": [
+        {
+          "role": "user",
+          "content": "Find order #42"
+        }
+      ]
+    },
+    "previousNodeIds": [
+      "startAgentflow_0"
+    ],
+    "status": "FINISHED"
+  },
+  {
+    "nodeId": "agentAgentflow_0",
+    "nodeLabel": "Support Agent",
+    "data": {
+      "id": "agentAgentflow_0",
+      "name": "agentAgentflow",
+      "input": {
+        "messages": [
+          {
+            "role": "tool",
+            "content": "{\"status\":\"shipped\"}"
+          }
+        ]
+      },
+      "output": {
+        "content": "Order #42 is shipped. 🚚",
+        "observation": "tool result used"
+      },
+      "state": {
+        "attempt": 2
+      }
+    },
+    "previousNodeIds": [
+      "agentAgentflow_0"
+    ],
+    "status": "FINISHED"
+  },
+  {
+    "nodeId": "customFunctionAgentflow_0",
+    "nodeLabel": "Format",
+    "data": {
+      "id": "customFunctionAgentflow_0",
+      "name": "customFunctionAgentflow",
+      "input": {
+        "code": "return $input.trim();"
+      },
+      "output": {
+        "content": "Order #42 is shipped."
+      },
+      "error": null,
+      "state": {}
+    },
+    "previousNodeIds": [
+      "agentAgentflow_0"
+    ],
+    "status": "ERROR",
+    "error": "Synthetic error: timeout after 30000 ms"
+  }
+]

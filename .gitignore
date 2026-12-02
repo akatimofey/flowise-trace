@@ -1,0 +1,27 @@
+# Build output
+bin/
+obj/
+artifacts/
+release/
+TestResults/
+*.binlog
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Exported executions (may contain confidential prompts, tool calls and customer data)
+executions/
+
+# Local secrets and environment files
+.env
+.env.*
+*.pfx
+*.snk
+
+# Temporary files
+*.tmp
+*.log

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>FlowiseTrace</AssemblyName>
+    <RootNamespace>FlowiseTrace.App</RootNamespace>
+    <ApplicationIcon>Assets\FlowiseTrace.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>Flowise Trace</AssemblyTitle>
+
+    <!-- Portable distribution: self-contained single-file EXE for Windows x64 (no trimming, no Native AOT). -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishReadyToRun>false</PublishReadyToRun>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\FlowiseTrace.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FlowiseTrace.Core\FlowiseTrace.Core.csproj" />
+  </ItemGroup>
+</Project>

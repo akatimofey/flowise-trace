@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test and publish check
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK (global.json)
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore FlowiseTrace.sln
+
+      - name: Build (Release)
+        run: dotnet build FlowiseTrace.sln -c Release --no-restore -p:ContinuousIntegrationBuild=true
+
+      - name: Test (offline, synthetic data)
+        run: dotnet run --project tests/FlowiseTrace.Tests -c Release --no-build
+
+      - name: Publish self-contained single file
+        run: dotnet publish src/FlowiseTrace.App/FlowiseTrace.App.csproj -c Release -o artifacts/publish -p:DebugType=none -p:DebugSymbols=false -p:ContinuousIntegrationBuild=true
+
+      - name: Check publish output
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem artifacts/publish -File)
+          if ($files.Count -ne 1 -or $files[0].Name -ne 'FlowiseTrace.exe') {
+            throw "Unexpected publish output: $($files.Name -join ', ')"
+          }
+          $version = $files[0].VersionInfo.ProductVersion
+          if ($version -ne '0.1.0') { throw "Unexpected product version: $version" }
+          "FlowiseTrace.exe {0}: {1:N0} bytes" -f $version, $files[0].Length

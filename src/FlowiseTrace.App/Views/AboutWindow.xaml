@@ -1,0 +1,68 @@
+<Window x:Class="FlowiseTrace.App.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About Flowise Trace"
+        Width="420"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/FlowiseTrace.ico"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{StaticResource UiFont}"
+        FontSize="14"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <!-- Static content only: no network access. Links open in the default browser only when clicked. -->
+    <StackPanel Margin="24,22,24,20">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Image Source="{StaticResource AppMark}" Width="56" Height="56" VerticalAlignment="Center" Focusable="False" />
+            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                <TextBlock x:Name="ProductText" FontSize="20" FontWeight="SemiBold" />
+                <TextBlock x:Name="VersionText" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
+                <TextBlock x:Name="TaglineText" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <TextBlock FontSize="13" TextWrapping="Wrap" Margin="0,18,0,0"
+                   Text="A lightweight, native Windows utility for exporting and troubleshooting Flowise Agentflow executions." />
+        <TextBlock FontSize="13" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource TextSecondaryBrush}"
+                   Text="Export individual executions or download batches as structured JSON for debugging, regression testing, and investigation." />
+
+        <Border Height="1" Background="{DynamicResource SeparatorBrush}" Margin="0,18,0,14" />
+
+        <Grid>
+            <TextBlock x:Name="AuthorText" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="RepositoryLink" Style="{StaticResource LinkButton}" Click="OnRepositoryClick" AutomationProperties.Name="GitHub">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="GitHub" VerticalAlignment="Center" />
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE8A7;" FontSize="11" Margin="5,1,0,0" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="ProfileLink" Style="{StaticResource LinkButton}" Margin="18,0,0,0" Click="OnProfileClick" AutomationProperties.Name="LinkedIn">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="LinkedIn" VerticalAlignment="Center" />
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE8A7;" FontSize="11" Margin="5,1,0,0" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Border Height="1" Background="{DynamicResource SeparatorBrush}" Margin="0,14,0,12" />
+
+        <StackPanel TextElement.FontSize="12" TextElement.Foreground="{DynamicResource TextTertiaryBrush}">
+            <TextBlock Text="Open source · MIT License" />
+            <TextBlock x:Name="CopyrightText" Margin="0,2,0,0" />
+            <TextBlock Text="Independent community project. Not affiliated with FlowiseAI." TextWrapping="Wrap" Margin="0,2,0,0" />
+        </StackPanel>
+
+        <Button Style="{StaticResource DialogPrimaryButton}" Content="Close" HorizontalAlignment="Right" Margin="0,18,0,0"
+                IsDefault="True" IsCancel="True" AutomationProperties.Name="Close" />
+    </StackPanel>
+</Window>

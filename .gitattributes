@@ -1,0 +1,7 @@
+# Text files are stored with LF and checked out with CRLF on every platform, so a clone builds the same
+# release executable regardless of the local Git line-ending settings.
+* text=auto eol=crlf
+
+*.ico binary
+*.png binary
+*.exe binary
