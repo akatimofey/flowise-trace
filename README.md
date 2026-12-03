@@ -150,12 +150,6 @@ implementation, code review, testing, and documentation. Product vision, archite
 requirements, and final acceptance remain under human ownership. The project is maintained by its author, who takes
 responsibility for its quality, security, and technical direction.
 
-## Author
-
-**Anatolii Timofieiev**: AI agents, conversational AI, contact center technologies, and developer tooling.
-
-[LinkedIn](https://www.linkedin.com/in/atimofieiev/) · [GitHub](https://github.com/akatimofey)
-
 ## License
 
 Flowise Trace is released under the [MIT License](LICENSE). Components bundled into the executable are listed in
